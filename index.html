@@ -99,7 +99,7 @@ footer{color:var(--mut);font-size:12px;padding-bottom:20px}
 <body>
 <aside>
   <div class="av" aria-hidden="true">YN</div>
-  <h2>Your Name</h2><small>Virtual Assistant</small>
+  <h2>Ash Ching</h2><small>Virtual Assistant</small>
   <button class="ib" id="theme" aria-label="Toggle dark mode">◐</button>
   <nav id="nav" aria-label="Sections">
     <a href="#home">Home</a><a href="#projects">Projects</a><a href="#resume">Resume</a><a href="#contact">Contact</a>
@@ -129,13 +129,13 @@ footer{color:var(--mut);font-size:12px;padding-bottom:20px}
 
 <section id="projects"><div class="eyebrow">Selected work</div><h2 class="t">Projects</h2><p class="lead" style="margin:0">Each one starts with a problem and ends with something that works.</p><div class="grid2" id="pg"></div></section>
 <section id="resume"><div class="rh"><div><div class="eyebrow">Resume</div><h2 class="t">Experience, skills, and education</h2></div><button class="btn" id="dl" type="button">Download PDF</button></div>
-<article class="cv"><header class="cvh"><div><h3>Your Name</h3><p>Virtual Assistant and Bookkeeping Support</p></div><div class="cvc"><span>Iloilo City, Philippines</span><span>your@email.com</span><span>Available for remote work</span></div></header>
+<article class="cv"><header class="cvh"><div><h3>Ash Ching</h3><p>Virtual Assistant and Bookkeeping Support</p></div><div class="cvc"><span>Cebu City, Philippines</span><span>abhyaysb@gmail.com</span><span>Available for remote work</span></div></header>
 <div class="cvb"><div class="cvm"><h4>Summary</h4><p>BTLED-ICT student with experience in virtual assistance, real estate administration, bookkeeping support, social media listings, and small-business operations. Skilled in organizing records, handling customer inquiries, preparing financial summaries, and using digital tools to support day-to-day business tasks.</p>
 <h4>Experience</h4><div class="tl" id="tl"></div><h4>Education and training</h4><div class="ed" id="ed"></div></div>
 <div class="cvs"><h4>Skills</h4><div id="sk"></div><h4>Languages</h4><div class="chips"><span>English</span><span>Tagalog</span><span>Hiligaynon</span><span>Bisaya</span></div></div></div></article></section>
 <section id="contact"><div class="eyebrow">Let's work together</div><h2 class="t">Contact</h2>
   <div class="ct"><form action="#" method="post"><input name="name" placeholder="Name" aria-label="Name" required><input type="email" name="email" placeholder="Email" aria-label="Email" required><textarea name="message" rows="5" placeholder="Tell me what you need" aria-label="Message" required></textarea><button class="btn" type="submit">Send message</button></form>
-  <div class="pc"><h3>Iloilo City, Philippines</h3><p>Available for remote work.</p></div></div>
+  <div class="pc"><h3>Cebu City, Philippines</h3><p>Available for remote work.</p></div></div>
 </section>
 <footer>© 2026 Portfolio. All rights reserved.</footer>
 </main>
@@ -153,7 +153,7 @@ const P=[
 pg.innerHTML=P.map(p=>`<article class="pc"><h3>${p[0]}</h3><div class="meta">${p[1]}</div>${p[2].length?`<div class="chips">${p[2].map(t=>`<span>${t}</span>`).join('')}</div>`:''}<h4>THE PROBLEM</h4><p>${p[3]}</p><h4>WHAT I DID</h4><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul><div class="res"><strong>Result:</strong> ${p[5]}</div></article>`).join('');
 const E=[["Client Real Estate and Investment Operations Assistant","Legarnium LLC · Present",["Organized records and supported administration for a three-property condominium portfolio.","Prepared financial reports and tracked rental income and expenses.","Responded to tenant inquiries and assisted with screening and onboarding."]],["Small Business Owner, Wi-Fi Vending Services","Self-employed · 2025 to present",["Established and manage a prepaid Wi-Fi vending service.","Handle setup, monitoring, troubleshooting, and routine maintenance."]],["Freelance Virtual Assistant","Self-employed, remote · November 2024 to January 2025",["Managed a small business Facebook Marketplace page and recorded sales data for three rental properties."]]];
 document.getElementById('tl').innerHTML=E.map(e=>`<article><h3>${e[0]}</h3><div class="meta">${e[1]}</div><ul>${e[2].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
-const D=[["Bachelor of Technology and Livelihood Education, major in ICT (BTLED-ICT)","Iloilo Science and Technology University · In progress"],["Lean Six Sigma Green Belt, Yellow Belt, and White Belt","Star Global College Workforce Development · 2026"],["Social Media Manager Training","SYNC2VA Training · November 2026"],["Senior High School Graduate","Cabantian Senior High School · 2022"]];
+const D=[["Bachelor of Technology and Livelihood Education, major in ICT","Iloilo Science and Technology University · In progress"],["Lean Six Sigma Green Belt, Yellow Belt, and White Belt","Star Global College Workforce Development · 2026"],["Social Media Manager Training","SYNC2VA Training · November 2026"],["Senior High School Graduate","Cabantian Senior High School · 2022"]];
 document.getElementById('ed').innerHTML=D.map(d=>`<div><b>${d[0]}</b><span>${d[1]}</span></div>`).join('');
 const S=[["Administration","Administrative support, data entry, customer service, online research, record organization",[]],["Finance","Bookkeeping support, receipt and expense tracking, financial summaries, cash-flow and profit-and-loss reports",[]],["Software","",["Wave Accounting","Excel","Microsoft Office","Google Workspace","Canva","Facebook Marketplace"]],["Web","HTML, CSS",["GitHub","Supabase","Cloudflare"]]];
 document.getElementById('sk').innerHTML=S.map(g=>`<div class="sg"><b>${g[0]}</b>${g[1]?`<p>${g[1]}</p>`:''}${g[2].length?`<div class="tools">${g[2].map(tool).join('')}</div>`:''}</div>`).join('');
