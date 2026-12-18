@@ -89,7 +89,7 @@
       url: "https://myportfolio-3yc.pages.dev/",
       github: "",
       image: "",
-      description: "This portfolio. A static site with a protected resume flow, built on Cloudflare Pages with Supabase and Turnstile.",
+      description: "This portfolio. A static site built on Cloudflare Pages, with a Supabase-backed contact form and Turnstile bot protection.",
       tags: ["Cloudflare Pages", "Supabase", "Turnstile", "JavaScript"],
     },
     {
@@ -233,7 +233,7 @@
 
   /* ---------- Turnstile (explicit render, so it works inside the dialog) ---------- */
   const TS_SITEKEY = "0x4AAAAAAGyVyazsd-D3s3Fy";
-  const widgets = { contact: null, resume: null };
+  const widgets = { contact: null };
 
   function whenTurnstile(cb, tries = 0) {
     if (window.turnstile) return cb();
@@ -246,14 +246,6 @@
       widgets.contact = turnstile.render("#ts-contact", { sitekey: TS_SITEKEY, theme: "auto" });
     }
   });
-
-  function ensureResumeWidget() {
-    whenTurnstile(() => {
-      if (!widgets.resume && $("#ts-resume")) {
-        widgets.resume = turnstile.render("#ts-resume", { sitekey: TS_SITEKEY, theme: "auto" });
-      }
-    });
-  }
 
   /* ---------- Shared POST helper ---------- */
   async function postForm(url, form, widgetId, msgEl, btn) {
@@ -284,31 +276,4 @@
     if (window.turnstile && widgets.contact != null) turnstile.reset(widgets.contact);
   });
 
-  /* ---------- Resume request dialog ---------- */
-  const dlg = $("#rq");
-  const rf = $("#rq-form");
-
-  $$("[data-open-resume]").forEach(btn => btn.addEventListener("click", () => {
-    if (typeof dlg.showModal === "function") dlg.showModal();
-    else dlg.setAttribute("open", "");
-    $("#rq-msg").textContent = "";
-    ensureResumeWidget();
-    setTimeout(() => rf.querySelector("input[name=name]").focus(), 50);
-  }));
-
-  $$("[data-close]", dlg).forEach(b => b.addEventListener("click", () => dlg.close()));
-  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-
-  rf.addEventListener("submit", async e => {
-    e.preventDefault();
-    const msg = $("#rq-msg");
-    const d = await postForm("/api/resume/request", rf, widgets.resume, msg, rf.querySelector("button[type=submit]"));
-    if (d.ok) {
-      msg.textContent = d.message || "Request sent. If it is approved, you will get an email with a secure download link.";
-      rf.reset();
-    } else {
-      msg.textContent = d.error || "Something went wrong.";
-    }
-    if (window.turnstile && widgets.resume != null) turnstile.reset(widgets.resume);
-  });
 })();

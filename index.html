@@ -42,7 +42,6 @@
     <a href="#projects">Projects</a>
     <a href="#sites">Websites</a>
     <a href="#stack">How it's built</a>
-    <a href="#resume">Resume</a>
     <a href="#contact">Contact</a>
   </nav>
   <div class="avail"><i></i>Available for remote work</div>
@@ -56,14 +55,13 @@
   <p class="lead">Virtual assistant and bookkeeping support for property owners and small business operators. Organized records, accurate numbers, and customers who get answers.</p>
   <div class="row">
     <a class="btn" href="#projects">See projects</a>
-    <button class="btn o" type="button" data-open-resume><span aria-hidden="true">🔒</span> Request resume</button>
     <a class="btn o" href="#contact">Get in touch</a>
   </div>
 
   <div class="hero-grid">
     <div class="term" role="img" aria-label="Terminal showing a short profile summary">
       <div class="term-bar"><i></i><i></i><i></i><span>~/portfolio</span></div>
-<pre><span class="ln"><span class="tk-p">$</span> whoami</span><span class="ln tk-o">Virtual assistant, bookkeeping support</span><span class="ln"><span class="tk-p">$</span> cat focus.txt</span><span class="ln tk-o">Clear records. Accurate numbers. Customers who get answers.</span><span class="ln"><span class="tk-p">$</span> ls ./projects</span><span class="ln tk-o">rental-records  marketplace-site  wifi-vending  listings-sales</span><span class="ln"><span class="tk-p">$</span> resume --status</span><span class="ln tk-k">Locked. Request access to download.</span></pre>
+<pre><span class="ln"><span class="tk-p">$</span> whoami</span><span class="ln tk-o">Virtual assistant, bookkeeping support</span><span class="ln"><span class="tk-p">$</span> cat focus.txt</span><span class="ln tk-o">Clear records. Accurate numbers. Customers who get answers.</span><span class="ln"><span class="tk-p">$</span> ls ./projects</span><span class="ln tk-o">rental-records  marketplace-site  wifi-vending  listings-sales</span></pre>
     </div>
     <div class="stats">
       <div class="stat"><b data-count="4">4</b><span>Projects documented</span></div>
@@ -79,7 +77,6 @@
       <div class="mini"><div>Rental records and reports<small>Real estate admin</small></div><div>Marketplace website<small>Web and database</small></div><div>Prepaid Wi-Fi vending<small>Small business</small></div><div>Listings and sales records<small>Marketplace</small></div></div></a>
     <div class="card spot rv"><h3><i>☺</i>ABOUT</h3><p>BTLED-ICT student with hands-on experience in virtual assistance, bookkeeping support, and small-business operations.</p></div>
     <div class="card spot rv"><h3><i>⚙</i>SERVICES</h3><div class="mini"><div>Bookkeeping support</div><div>Administrative support</div><div>Customer service</div><div>Listings and social media</div></div></div>
-    <button class="card spot rv card-btn" type="button" data-open-resume><h3><i>🔒</i>FULL RESUME</h3><p>Experience, education, and skills are shared as a PDF on request. Send a request with your email.</p><span class="link-arrow">Request access →</span></button>
   </div>
 </section>
 
@@ -172,7 +169,6 @@
   </div>
   <div class="side-nodes">
     <div class="node rv"><b>Turnstile</b><span>Bot check on every form before anything is saved or sent</span></div>
-    <div class="node rv"><b>Email delivery</b><span>Approval notices and one-time secure download links</span></div>
   </div>
 
   <div class="stack-grid">
@@ -185,9 +181,9 @@
       <h3>Data and security</h3>
       <ul>
         <li>Row Level Security on every table</li>
-        <li>Resume kept in private storage</li>
-        <li>Signed, one-time approval links</li>
-        <li>Hashed download tokens that expire</li>
+        <li>Turnstile checks on every form</li>
+        <li>Server keys never reach the browser</li>
+        <li>Strict security headers and CSP</li>
       </ul>
       <div class="chips tools" data-tools="Supabase"></div>
     </article>
@@ -197,26 +193,6 @@
       <div class="chips tools" data-tools="GitHub,HTML5,CSS3,JavaScript,Wave Accounting,Excel,Google Workspace,Canva,Facebook Marketplace,Microsoft Office"></div>
     </article>
   </div>
-</section>
-
-<section id="resume">
-  <div class="eyebrow">Resume</div>
-  <h2 class="t">Protected resume</h2>
-  <p class="lead">The full resume is shared on request to keep personal details private. Send a request with your email. If it is approved, you will get a secure, one-time download link by email.</p>
-
-  <button class="file rv" type="button" data-open-resume aria-haspopup="dialog">
-    <span class="file-ic" aria-hidden="true">PDF</span>
-    <span class="file-body"><b>Resume.pdf</b><small>Locked · Click to request access</small></span>
-    <span class="file-lock" aria-hidden="true">🔒</span>
-  </button>
-
-  <p class="inside-label">Inside the full resume</p>
-  <ul class="inside">
-    <li>Work experience</li>
-    <li>Education and training</li>
-    <li>Skills and tools</li>
-    <li>Languages</li>
-  </ul>
 </section>
 
 <section id="contact">
@@ -242,28 +218,6 @@
 
 <footer>© 2026 Portfolio. All rights reserved.</footer>
 </main>
-
-<dialog id="rq" class="modal" aria-labelledby="rq-title">
-  <div class="modal-card">
-    <div class="modal-head">
-      <div>
-        <div class="eyebrow">Protected file</div>
-        <h3 id="rq-title">Request resume access</h3>
-      </div>
-      <button class="x" type="button" data-close aria-label="Close">×</button>
-    </div>
-    <p class="muted">Enter your details. I review each request. If approved, you will get an email with a secure download link.</p>
-    <form id="rq-form" novalidate>
-      <input name="name" placeholder="Your name" aria-label="Your name" required maxlength="100" autocomplete="name">
-      <input type="email" name="email" placeholder="Your email" aria-label="Your email" required maxlength="200" autocomplete="email">
-      <textarea name="reason" rows="3" maxlength="500" placeholder="Who are you, and why do you need the resume? (optional)" aria-label="Reason for request"></textarea>
-      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div id="ts-resume"></div>
-      <button class="btn" type="submit">Send request</button>
-      <p id="rq-msg" role="status"></p>
-    </form>
-  </div>
-</dialog>
 
 <script src="app.js" defer></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
