@@ -79,26 +79,47 @@
        name        : shown as the card title
        url         : live site link (must start with https://). Leave "" to show "Link coming soon"
        github      : optional GitHub repo link (https://github.com/...). Leave "" to hide the button
+       logo        : optional logo path, shown as a badge on the screenshot. Leave "" to hide
        image       : optional screenshot path, e.g. "sites/marketplace.png" (put it in the site folder). Leave "" for the gradient
        description : one or two sentences about what it does
        tags        : short tech/skill names shown as chips
   */
   const SITES = [
     {
-      name: "Portfolio",
-      url: "https://myportfolio-3yc.pages.dev/",
+      name: "StudyHub PH",
+      url: "https://learn.studyhub-ph.workers.dev/learn.html",
       github: "",
-      image: "",
-      description: "This portfolio. A static site built on Cloudflare Pages, with a Supabase-backed contact form and Turnstile bot protection.",
-      tags: ["Cloudflare Pages", "Supabase", "Turnstile", "JavaScript"],
+      image: "sites/studyhub.png",
+      logo: "sites/logos/studyhub.png",
+      description: "A Learning Hub with quizzes, interactive 3D labs, games, and a class record. Progress is saved on the device.",
+      tags: ["Cloudflare Workers", "Quizzes", "Interactive labs"],
     },
     {
-      name: "Marketplace website",
+      name: "LaunchMate AI",
       url: "",
       github: "",
-      image: "",
-      description: "A small marketplace with listings stored in Supabase and a fast static front end.",
-      tags: ["HTML", "CSS", "Supabase", "Cloudflare", "GitHub"],
+      image: "sites/launchmate.png",
+      logo: "sites/logos/launchmate.png",
+      description: "",
+      tags: ["Cloudflare Pages"],
+    },
+    {
+      name: "Plaza",
+      url: "https://marketplace-listing.pages.dev/",
+      github: "",
+      image: "sites/marketplace-listing.png",
+      logo: "sites/logos/marketplace-listing.png",
+      description: "A local buy-and-sell marketplace. Browse and post listings, add items to a cart, and sign in with accounts stored in Supabase.",
+      tags: ["Supabase", "Cloudflare Pages"],
+    },
+    {
+      name: "Portfolio",
+      url: "https://myportfolio-3yc.pages.dev/",
+      github: "https://github.com/abhyay-glitch/newportfolio",
+      image: "sites/portfolio.png",
+      logo: "sites/logos/portfolio.png",
+      description: "This portfolio. A static site built on Cloudflare Pages, with a Supabase-backed contact form and Turnstile bot protection.",
+      tags: ["Cloudflare Pages", "Supabase", "Turnstile", "JavaScript"],
     },
   ];
 
@@ -131,10 +152,20 @@
     } else {
       shot.append(el("span", "", initialsOf(s.name)));
     }
+    if (s.logo) {
+      const logo = new Image();
+      logo.alt = `${s.name} logo`;
+      logo.className = "site-logo";
+      logo.loading = "lazy";
+      logo.addEventListener("error", () => logo.remove());
+      logo.src = s.logo;
+      shot.append(logo);
+    }
     frame.append(bar, shot);
 
     const body = el("div", "site-body");
-    body.append(el("h3", "", s.name), el("p", "", s.description));
+    body.append(el("h3", "", s.name));
+    if (s.description) body.append(el("p", "", s.description));
     if (s.tags && s.tags.length) {
       const chips = el("div", "chips");
       s.tags.forEach(t => chips.append(el("span", "", t)));

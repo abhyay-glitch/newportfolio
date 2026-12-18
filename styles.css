@@ -189,6 +189,7 @@ footer{color:var(--mut);font-size:12px;padding-bottom:20px}
 .site-bar span{margin-left:auto;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
 .site-shot{aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(135deg,#0e8c86,#2f5fe0 70%,#7aa2ff);position:relative;overflow:hidden}
 .site-shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.site-shot .site-logo{position:absolute;left:14px;bottom:14px;width:52px;height:52px;object-fit:contain;background:#fff;border-radius:14px;padding:6px;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:1}
 .site-shot span{font-size:48px;font-weight:800;color:rgba(255,255,255,.92);letter-spacing:-.03em}
 .site-body{padding:20px 22px 22px;display:grid;gap:8px;flex:1;align-content:start}
 .site h3{font-size:18px;letter-spacing:-.01em}
