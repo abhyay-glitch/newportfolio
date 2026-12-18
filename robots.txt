@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
 Sitemap: https://myportfolio-3yc.pages.dev/sitemap.xml
