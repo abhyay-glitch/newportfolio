@@ -75,53 +75,86 @@
   });
 
   /* ---------- Websites I've built ----------
-     EDIT HERE. Add one object per website, copy an existing block and change it.
-       name        : shown as the card title
-       url         : live site link (must start with https://). Leave "" to show "Link coming soon"
-       github      : optional GitHub repo link (https://github.com/...). Leave "" to hide the button
-       logo        : optional logo path, shown as a badge on the screenshot. Leave "" to hide
-       image       : optional screenshot path, e.g. "sites/marketplace.png" (put it in the site folder). Leave "" for the gradient
-       description : one or two sentences about what it does
-       tags        : short tech/skill names shown as chips
+     EDIT HERE. One object per website.
+       title   : card title, numbered like "05. My Site"
+       status  : badge text. Words containing "Development" use the amber style
+       url     : live link (must start with https://). "" shows "Live link coming soon"
+       github  : GitHub link. "" hides the GitHub button
+       preview : page loaded in the preview box (the homepage). "" shows "Preview coming soon"
+       image   : optional screenshot used instead of the live preview. "" to skip
+       logo    : logo path (e.g. "sites/logos/x.png") or https URL. "" shows initials
+       stack   : tech line under the title
+       summary : one or two sentences
+       points  : bullets. Wrap text in **double asterisks** to make it bold
   */
   const SITES = [
     {
-      name: "StudyHub PH",
+      title: "01. Learning Hub (3D Virtual Labs & Analytics) & Integrated Marketplace",
+      status: "Live & Operational",
       url: "https://learn.studyhub-ph.workers.dev/learn.html",
       github: "",
-      image: "sites/studyhub.png",
-      logo: "sites/logos/studyhub.png",
-      description: "A Learning Hub with quizzes, interactive 3D labs, games, and a class record. Progress is saved on the device.",
-      tags: ["Cloudflare Workers", "Quizzes", "Interactive labs"],
+      preview: "https://learn.studyhub-ph.workers.dev/learn.html",
+      image: "",
+      logo: "https://learn.studyhub-ph.workers.dev/logo-mark.svg",
+      stack: "HTML • CSS • JS (3D Labs) • Supabase • Resend • GitHub • Cloudflare",
+      summary: "A working dual-purpose platform combining an educational portal with a live online marketplace and built-in customer chat.",
+      points: [
+        "Built interactive **3D TLE virtual laboratories** (Hand Spa, Dressmaking), digital quizzes, and games.",
+        "Engineered **Supabase student score tracking** that automatically saves assessment data and class records.",
+        "Connected a **real-time customer chat system**, Resend email alerts, and Cloudflare global hosting.",
+      ],
     },
     {
-      name: "LaunchMate AI",
+      title: "02. LaunchMate AI — Business & AI Solutions",
+      status: "Live",
       url: "",
       github: "",
-      image: "sites/launchmate.png",
+      preview: "",
+      image: "",
       logo: "sites/logos/launchmate.png",
-      description: "",
-      tags: ["Cloudflare Pages"],
+      stack: "HTML • CSS • JavaScript • Supabase • Resend • GitHub • Cloudflare",
+      summary: "A live business web platform built to showcase AI-driven tools and digital services.",
+      points: [
+        "Coded responsive front-end layouts and interactive user flows for desktop and mobile.",
+        "Connected **Supabase backend storage** and **Resend email notifications** for client inquiries.",
+        "Managed CI/CD deployments through **GitHub and Cloudflare Pages**.",
+      ],
     },
     {
-      name: "Plaza",
+      title: "03. Plaza Buyer — International Digital Marketplace",
+      status: "In Development",
       url: "https://marketplace-listing.pages.dev/",
       github: "",
-      image: "sites/marketplace-listing.png",
+      preview: "https://marketplace-listing.pages.dev/",
+      image: "",
       logo: "sites/logos/marketplace-listing.png",
-      description: "A local buy-and-sell marketplace. Browse and post listings, add items to a cart, and sign in with accounts stored in Supabase.",
-      tags: ["Supabase", "Cloudflare Pages"],
+      stack: "HTML • CSS • JavaScript • Supabase • Resend • GitHub • Cloudflare",
+      summary: "A cross-border e-commerce marketplace engineered to connect international buyers and sellers.",
+      points: [
+        "Architecting **Postgres database schemas and user authentication** in Supabase.",
+        "Integrating **Resend transactional email** workflows for order and account alerts.",
+        "Configured domain routing, SSL security, and edge hosting on **Cloudflare**.",
+      ],
     },
     {
-      name: "Portfolio",
+      title: "04. Personal Portfolio — Full-Stack Developer & VA",
+      status: "Live",
       url: "https://myportfolio-3yc.pages.dev/",
       github: "https://github.com/abhyay-glitch/newportfolio",
-      image: "sites/portfolio.png",
-      logo: "sites/logos/portfolio.png",
-      description: "This portfolio. A static site built on Cloudflare Pages, with a Supabase-backed contact form and Turnstile bot protection.",
-      tags: ["Cloudflare Pages", "Supabase", "Turnstile", "JavaScript"],
+      preview: "https://myportfolio-3yc.pages.dev/",
+      image: "",
+      logo: "logo.svg",
+      stack: "HTML • CSS • JS • Cloudflare Functions • Supabase • Turnstile • GSC",
+      summary: "A fast, edge-hosted portfolio showcasing web applications, operations case studies, and security architecture.",
+      points: [
+        "Built a static front end with serverless **Pages Functions**, **Supabase RLS**, and **Turnstile** bot checks.",
+        "Contact form messages are stored in Supabase, and the XML sitemap is verified in Google Search Console.",
+      ],
     },
   ];
+
+  const framed = window.top !== window.self; // true when this page is shown inside another page
+  const PREVIEW_W = 1280, PREVIEW_H = 800;
 
   const el = (tag, cls = "", text = "") => {
     const n = document.createElement(tag);
@@ -129,72 +162,137 @@
     if (text) n.textContent = text;
     return n;
   };
-  const safeHttps = (u) => (typeof u === "string" && /^https:\/\/[^\s]+$/.test(u) ? u : "");
+  const https = (u) => (typeof u === "string" && /^https:\/\/[^\s]+$/.test(u) ? u : "");
   const hostOf = (u) => { try { return new URL(u).host; } catch (_) { return ""; } };
-  const initialsOf = (name) => name.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+  const initialsOf = (title) => (title.match(/[A-Za-z]+/g) || ["?"]).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+  const parseBold = (text) => text.split(/(\*\*[^*]+\*\*)/).filter(Boolean)
+    .map(p => (p.startsWith("**") ? el("strong", "", p.slice(2, -2)) : document.createTextNode(p)));
+
+  // Load preview iframes only when they are near the screen
+  const lazyIO = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.src = e.target.dataset.src;
+    lazyIO.unobserve(e.target);
+  }), { rootMargin: "200px" });
+
+  // Scale each 1280px preview to fit its box
+  const scaleRO = new ResizeObserver(entries => entries.forEach(e => {
+    const f = e.target.querySelector("iframe");
+    if (f) f.style.transform = `scale(${e.target.clientWidth / PREVIEW_W})`;
+  }));
 
   function siteCard(s) {
-    const url = safeHttps(s.url);
-    const github = safeHttps(s.github);
-    const card = el("article", "site spot rv");
+    const url = https(s.url), github = https(s.github), preview = https(s.preview);
+    const isDev = /development/i.test(s.status || "");
 
-    const frame = el("div", "site-frame");
+    const slot = el("div", "site-slot");
+    const card = el("article", "site rv");
+
+    // Header: logo, title, status
+    const head = el("div", "site-head");
+    const logoBox = el("div", "site-logo");
+    const mono = el("span", "", initialsOf(s.title));
+    if (s.logo) {
+      const img = new Image();
+      img.alt = "";
+      img.loading = "lazy";
+      img.addEventListener("error", () => { img.remove(); logoBox.append(mono); });
+      img.src = s.logo;
+      logoBox.append(img);
+    } else {
+      logoBox.append(mono);
+    }
+    const titles = el("div", "site-titles");
+    titles.append(el("h3", "", s.title), el("span", "site-status" + (isDev ? " dev" : ""), s.status));
+    head.append(logoBox, titles);
+
+    // Preview of the homepage
+    const pv = el("div", "site-preview");
     const bar = el("div", "site-bar");
     bar.append(el("i"), el("i"), el("i"), el("span", "", url ? hostOf(url) : "coming soon"));
-    const shot = el("div", "site-shot");
+    const view = el("div", "site-view");
     if (s.image) {
       const img = new Image();
-      img.alt = `Screenshot of ${s.name}`;
+      img.alt = `${s.title} screenshot`;
       img.loading = "lazy";
-      img.addEventListener("error", () => { img.remove(); shot.append(el("span", "", initialsOf(s.name))); });
+      img.addEventListener("error", () => { img.remove(); view.append(el("span", "site-empty", "Preview coming soon")); });
       img.src = s.image;
-      shot.append(img);
+      view.append(img);
+    } else if (preview && !framed) {
+      const f = el("iframe");
+      f.title = `${s.title} homepage preview`;
+      f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups");
+      f.setAttribute("referrerpolicy", "no-referrer");
+      f.setAttribute("tabindex", "-1");
+      f.dataset.src = preview;
+      view.append(f);
+      lazyIO.observe(f);
+      scaleRO.observe(view);
     } else {
-      shot.append(el("span", "", initialsOf(s.name)));
+      view.append(el("span", "site-empty", framed ? "Preview shows on the live portfolio" : "Preview coming soon"));
     }
-    if (s.logo) {
-      const logo = new Image();
-      logo.alt = `${s.name} logo`;
-      logo.className = "site-logo";
-      logo.loading = "lazy";
-      logo.addEventListener("error", () => logo.remove());
-      logo.src = s.logo;
-      shot.append(logo);
-    }
-    frame.append(bar, shot);
-
-    const body = el("div", "site-body");
-    body.append(el("h3", "", s.name));
-    if (s.description) body.append(el("p", "", s.description));
-    if (s.tags && s.tags.length) {
-      const chips = el("div", "chips");
-      s.tags.forEach(t => chips.append(el("span", "", t)));
-      body.append(chips);
-    }
-
-    const actions = el("div", "site-actions");
     if (url) {
-      const a = el("a", "btn sm", "Visit site ↗");
+      const cover = el("a", "site-cover");
+      cover.href = url;
+      cover.target = "_blank";
+      cover.rel = "noopener noreferrer";
+      cover.setAttribute("aria-label", `Open ${s.title}`);
+      view.append(cover);
+    }
+    pv.append(bar, view);
+
+    // Body: stack, summary, bullets, links
+    const body = el("div", "site-body");
+    body.append(el("p", "site-stack", s.stack));
+    body.append(el("p", "site-summary", s.summary));
+    const ul = el("ul", "site-points");
+    (s.points || []).forEach(t => {
+      const li = el("li");
+      parseBold(t).forEach(n => li.append(n));
+      ul.append(li);
+    });
+    body.append(ul);
+
+    const links = el("div", "site-links");
+    if (url) {
+      const a = el("a", "", isDev ? "Preview Build →" : "Live Site →");
       a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
-      actions.append(a);
+      links.append(a);
     } else {
-      const soon = el("span", "btn sm o soon", "Link coming soon");
-      soon.setAttribute("aria-disabled", "true");
-      actions.append(soon);
+      links.append(el("span", "site-soon", "Live link coming soon"));
     }
     if (github) {
-      const g = el("a", "btn sm o", "GitHub ↗");
+      const g = el("a", "", "GitHub Code →");
       g.href = github; g.target = "_blank"; g.rel = "noopener noreferrer";
-      actions.append(g);
+      links.append(g);
     }
-    body.append(actions);
+    body.append(links);
 
-    card.append(frame, body);
-    return card;
+    card.append(head, pv, body);
+    slot.append(card);
+    return slot;
   }
 
   const sitesGrid = $("#sites-grid");
-  if (sitesGrid) SITES.forEach(s => sitesGrid.append(siteCard(s)));
+  if (sitesGrid) {
+    SITES.forEach(s => sitesGrid.append(siteCard(s)));
+    // Tilt toward the cursor, unless the visitor prefers reduced motion
+    if (!reduceMotion) {
+      $$(".site-slot").forEach(slot => {
+        slot.addEventListener("pointermove", e => {
+          const r = slot.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          slot.style.setProperty("--rx", `${(-y * 6).toFixed(2)}deg`);
+          slot.style.setProperty("--ry", `${(x * 8).toFixed(2)}deg`);
+        });
+        slot.addEventListener("pointerleave", () => {
+          slot.style.setProperty("--rx", "0deg");
+          slot.style.setProperty("--ry", "0deg");
+        });
+      });
+    }
+  }
 
   /* ---------- Typing effect in the hero ---------- */
   const tw = $("#tw");
