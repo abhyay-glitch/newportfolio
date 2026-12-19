@@ -70,10 +70,9 @@
     };
     const label = LABELS[id];
     document.title = `${label} · Juan dela Cruz`;
-    $("#tb-page").textContent = label;
-    $("#tb-url").textContent = `${location.host}/${id === "overview" ? "" : "#" + id}`;
 
     $$(`#view-${id} .rv`).forEach(el => revealIO.observe(el));
+    if (id === "contact") ensureContactWidget();
     $$(`#view-${id} [data-count]`).forEach(el => countIO.observe(el));
     window.scrollTo({ top: 0, behavior: "auto" });
   }
@@ -323,11 +322,13 @@
     if (tries > 60) return;
     setTimeout(() => whenTurnstile(cb, tries + 1), 250);
   }
-  whenTurnstile(() => {
-    if (!contactWidget && $("#ts-contact")) {
-      contactWidget = turnstile.render("#ts-contact", { sitekey: TS_SITEKEY, theme: "auto" });
-    }
-  });
+  function ensureContactWidget() {
+    whenTurnstile(() => {
+      if (contactWidget == null && $("#ts-contact")) {
+        contactWidget = turnstile.render("#ts-contact", { sitekey: TS_SITEKEY, theme: "auto" });
+      }
+    });
+  }
 
   /* ---------- Contact form ---------- */
   const cf = $("#cf");
@@ -350,11 +351,63 @@
   cf.addEventListener("submit", async e => {
     e.preventDefault();
     const msg = $("#cfmsg");
+    if (contactWidget == null) {
+      ensureContactWidget();
+      msg.textContent = "The security check is still loading. Please wait a moment and try again.";
+      return;
+    }
     const d = await postForm("/api/contact", cf, contactWidget, msg, cf.querySelector("button"));
     msg.textContent = d.ok ? "Message sent. I will reply soon." : (d.error || "Something went wrong.");
     if (d.ok) cf.reset();
     if (window.turnstile && contactWidget != null) turnstile.reset(contactWidget);
   });
+
+  /* ---------- Daily drivers: tools ticker with logos ---------- */
+  const TOOLS = {
+    "Wave Accounting": ["", "#1c6dd0", "W"],
+    "Excel": ["", "#107c41", "X"],
+    "Microsoft Office": ["", "#d83b01", "O"],
+    "Google Workspace": ["googleworkspace", "#4285f4", "G"],
+    "Google Search Console": ["googlesearchconsole", "#4285f4", "S"],
+    "Canva": ["canva", "#00c4cc", "C"],
+    "Facebook Marketplace": ["facebook", "#1877f2", "f"],
+    "GitHub": ["github", "#181717", "G"],
+    "Supabase": ["supabase", "#3ecf8e", "S"],
+    "Cloudflare": ["cloudflare", "#f38020", "C"],
+    "Cloudflare Turnstile": ["", "#f38020", "T"],
+    "Resend": ["resend", "#000000", "R"],
+    "HTML5": ["html5", "#e34f26", "H"],
+    "CSS3": ["css3", "#1572b6", "C"],
+    "JavaScript": ["javascript", "#c9a400", "J"],
+  };
+  function toolChip(name) {
+    const [slug, color, letter] = TOOLS[name] || ["", "#888", name[0]];
+    const wrap = el("span", "tool");
+    const logo = el("span", "lg");
+    const useLetter = () => { logo.style.background = color; logo.textContent = letter; };
+    if (slug) {
+      logo.style.background = "#fff";
+      const img = new Image(16, 16);
+      img.alt = "";
+      img.loading = "lazy";
+      img.addEventListener("error", () => { img.remove(); useLetter(); });
+      img.src = `https://cdn.simpleicons.org/${slug}`;
+      logo.append(img);
+    } else {
+      useLetter();
+    }
+    wrap.append(logo, document.createTextNode(name));
+    return wrap;
+  }
+  const roll = $("#roll");
+  if (roll) {
+    const names = ["Wave Accounting", "Excel", "Microsoft Office", "Google Workspace", "Google Search Console",
+      "Canva", "Facebook Marketplace", "GitHub", "Supabase", "Cloudflare", "Cloudflare Turnstile", "Resend",
+      "HTML5", "CSS3", "JavaScript"];
+    const frag = document.createDocumentFragment();
+    [...names, ...names].forEach(n => frag.append(toolChip(n)));
+    roll.append(frag);
+  }
 
   /* ---------- Start ---------- */
   showView();
