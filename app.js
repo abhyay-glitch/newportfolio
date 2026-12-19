@@ -91,9 +91,9 @@
     {
       title: "01. Learning Hub (3D Virtual Labs & Analytics) & Integrated Marketplace",
       status: "Live & Operational",
-      url: "https://learn.studyhub-ph.workers.dev/learn.html",
+      url: "https://learn.studyhub-ph.workers.dev/",
       github: "",
-      preview: "https://learn.studyhub-ph.workers.dev/learn.html",
+      preview: "https://learn.studyhub-ph.workers.dev/",
       image: "",
       logo: "https://learn.studyhub-ph.workers.dev/logo-mark.svg",
       stack: "HTML • CSS • JS (3D Labs) • Supabase • Resend • GitHub • Cloudflare",
@@ -107,9 +107,9 @@
     {
       title: "02. LaunchMate AI — Business & AI Solutions",
       status: "Live",
-      url: "",
+      url: "https://launchmateai.pages.dev",
       github: "",
-      preview: "",
+      preview: "https://launchmateai.pages.dev",
       image: "",
       logo: "sites/logos/launchmate.png",
       stack: "HTML • CSS • JavaScript • Supabase • Resend • GitHub • Cloudflare",
