@@ -80,8 +80,7 @@
        status  : badge text. Words containing "Development" use the amber style
        url     : live link (must start with https://). "" shows "Live link coming soon"
        github  : GitHub link. "" hides the GitHub button
-       preview : page loaded in the preview box (the homepage). "" shows "Preview coming soon"
-       image   : optional screenshot used instead of the live preview. "" to skip
+       preview : homepage URL (https://) loaded as a live preview. "" shows "Preview coming soon"
        logo    : logo path (e.g. "sites/logos/x.png") or https URL. "" shows initials
        stack   : tech line under the title
        summary : one or two sentences
@@ -94,7 +93,6 @@
       url: "https://learn.studyhub-ph.workers.dev/",
       github: "",
       preview: "https://learn.studyhub-ph.workers.dev/",
-      image: "",
       logo: "https://learn.studyhub-ph.workers.dev/logo-mark.svg",
       stack: "HTML • CSS • JS (3D Labs) • Supabase • Resend • GitHub • Cloudflare",
       summary: "A working dual-purpose platform combining an educational portal with a live online marketplace and built-in customer chat.",
@@ -110,7 +108,6 @@
       url: "https://launchmateai.pages.dev",
       github: "",
       preview: "https://launchmateai.pages.dev",
-      image: "",
       logo: "sites/logos/launchmate.png",
       stack: "HTML • CSS • JavaScript • Supabase • Resend • GitHub • Cloudflare",
       summary: "A live business web platform built to showcase AI-driven tools and digital services.",
@@ -126,7 +123,6 @@
       url: "https://marketplace-listing.pages.dev/",
       github: "",
       preview: "https://marketplace-listing.pages.dev/",
-      image: "",
       logo: "sites/logos/marketplace-listing.png",
       stack: "HTML • CSS • JavaScript • Supabase • Resend • GitHub • Cloudflare",
       summary: "A cross-border e-commerce marketplace engineered to connect international buyers and sellers.",
@@ -142,7 +138,6 @@
       url: "https://myportfolio-3yc.pages.dev/",
       github: "https://github.com/abhyay-glitch/newportfolio",
       preview: "https://myportfolio-3yc.pages.dev/",
-      image: "",
       logo: "logo.svg",
       stack: "HTML • CSS • JS • Cloudflare Functions • Supabase • Turnstile • GSC",
       summary: "A fast, edge-hosted portfolio showcasing web applications, operations case studies, and security architecture.",
@@ -153,8 +148,6 @@
     },
   ];
 
-  const framed = window.top !== window.self; // true when this page is shown inside another page
-  const PREVIEW_W = 1280, PREVIEW_H = 800;
 
   const el = (tag, cls = "", text = "") => {
     const n = document.createElement(tag);
@@ -168,7 +161,11 @@
   const parseBold = (text) => text.split(/(\*\*[^*]+\*\*)/).filter(Boolean)
     .map(p => (p.startsWith("**") ? el("strong", "", p.slice(2, -2)) : document.createTextNode(p)));
 
-  // Load preview iframes only when they are near the screen
+  // true when this page is shown inside another page (avoid nested previews)
+  const framed = window.top !== window.self;
+  const PREVIEW_W = 1280;
+
+  // Load each preview only when it is near the screen
   const lazyIO = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
     e.target.src = e.target.dataset.src;
@@ -211,14 +208,7 @@
     const bar = el("div", "site-bar");
     bar.append(el("i"), el("i"), el("i"), el("span", "", url ? hostOf(url) : "coming soon"));
     const view = el("div", "site-view");
-    if (s.image) {
-      const img = new Image();
-      img.alt = `${s.title} screenshot`;
-      img.loading = "lazy";
-      img.addEventListener("error", () => { img.remove(); view.append(el("span", "site-empty", "Preview coming soon")); });
-      img.src = s.image;
-      view.append(img);
-    } else if (preview && !framed) {
+    if (preview && !framed) {
       const f = el("iframe");
       f.title = `${s.title} homepage preview`;
       f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups");
