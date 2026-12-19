@@ -45,7 +45,10 @@ export async function onRequestPost({ request, env }) {
       .then((r) => r.json())
       .catch(() => ({ success: false }));
 
-    if (!ts.success) return json({ ok: false, error: "Verification failed. Please try again." }, 400);
+    if (!ts.success) {
+      console.log("contact: turnstile failed", JSON.stringify(ts["error-codes"] || ts));
+      return json({ ok: false, error: "Verification failed. Please refresh the page and try again." }, 400);
+    }
 
     const res = await fetch(`${env.SUPABASE_URL}/rest/v1/messages`, {
       method: "POST",
@@ -58,7 +61,10 @@ export async function onRequestPost({ request, env }) {
       body: JSON.stringify({ name, email, message }),
     });
 
-    if (!res.ok) return json({ ok: false, error: "Could not send. Please try again." }, 500);
+    if (!res.ok) {
+      console.log("contact: supabase insert failed", res.status, await res.text());
+      return json({ ok: false, error: "Could not send. Please try again." }, 500);
+    }
     return json({ ok: true });
   } catch {
     return json({ ok: false, error: "Something went wrong. Please try again." }, 500);
