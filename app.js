@@ -9,78 +9,83 @@
 
   /* ---------- Theme toggle (remembered) ---------- */
   try {
-    const saved = localStorage.getItem("pf-theme");
+    const saved = localStorage.getItem("jdc-theme");
     if (saved === "light" || saved === "dark") root.dataset.theme = saved;
-  } catch (_) { /* storage blocked: keep system default */ }
+  } catch (_) {}
 
   $("#theme").addEventListener("click", () => {
     const isDark = root.dataset.theme === "dark" ||
       (!root.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
     root.dataset.theme = isDark ? "light" : "dark";
-    try { localStorage.setItem("pf-theme", root.dataset.theme); } catch (_) {}
+    try { localStorage.setItem("jdc-theme", root.dataset.theme); } catch (_) {}
   });
 
-  /* ---------- Tool logos (names used across the page) ---------- */
-  // [simple-icons slug or "", fallback color, fallback letter]
-  const TOOLS = {
-    "Wave Accounting": ["", "#1c6dd0", "W"],
-    "Excel": ["", "#107c41", "X"],
-    "Microsoft Office": ["", "#d83b01", "O"],
-    "Google Workspace": ["googleworkspace", "#4285f4", "G"],
-    "Canva": ["canva", "#00c4cc", "C"],
-    "Facebook Marketplace": ["facebook", "#1877f2", "f"],
-    "GitHub": ["github", "#181717", "G"],
-    "Supabase": ["supabase", "#3ecf8e", "S"],
-    "Cloudflare": ["cloudflare", "#f38020", "C"],
-    "Cloudflare Turnstile": ["cloudflare", "#f38020", "T"],
-    "HTML5": ["html5", "#e34f26", "H"],
-    "CSS3": ["css3", "#1572b6", "C"],
-    "JavaScript": ["javascript", "#c9a400", "J"],
-  };
+  /* ---------- Progress bar ---------- */
+  const bar = $("#bar");
+  addEventListener("scroll", () => {
+    const h = document.documentElement;
+    const max = (h.scrollHeight - h.clientHeight) || 1;
+    bar.style.transform = `scaleX(${h.scrollTop / max})`;
+  }, { passive: true });
 
-  function toolChip(name) {
-    const [slug, color, letter] = TOOLS[name] || ["", "#888", name[0]];
-    const wrap = document.createElement("span");
-    wrap.className = "tool";
-    const logo = document.createElement("span");
-    logo.className = "lg";
-    const useLetter = () => { logo.style.background = color; logo.textContent = letter; };
-    if (slug) {
-      logo.style.background = "#fff";
-      const img = new Image(16, 16);
-      img.alt = "";
-      img.loading = "lazy";
-      img.addEventListener("error", () => { img.remove(); useLetter(); });
-      img.src = `https://cdn.simpleicons.org/${slug}`;
-      logo.append(img);
-    } else {
-      useLetter();
-    }
-    wrap.append(logo, document.createTextNode(name));
-    return wrap;
+  /* ---------- Reveal on scroll ---------- */
+  const revealIO = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); }
+  }), { threshold: 0.08 });
+
+  /* ---------- Count-up numbers (overview) ---------- */
+  const countIO = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    countIO.unobserve(e.target);
+    const el = e.target;
+    const end = Number(el.dataset.count);
+    if (reduceMotion) { el.textContent = end; return; }
+    el.textContent = "0";
+    const start = performance.now(), dur = 900;
+    const step = now => {
+      const p = Math.min((now - start) / dur, 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }), { threshold: 0.6 });
+  $$("[data-count]").forEach(el => countIO.observe(el));
+
+  /* ---------- Views: a section is shown only when its nav item is opened ---------- */
+  const VIEWS = ["overview", "about", "experience", "websites", "hands-on", "certifications", "contact"];
+  const navLinks = $$("#nav a");
+
+  function showView() {
+    const wanted = (location.hash || "#overview").slice(1);
+    const id = VIEWS.includes(wanted) ? wanted : "overview";
+    $$(".view").forEach(v => { v.hidden = v.dataset.view !== id; });
+    navLinks.forEach(a => {
+      if (a.dataset.view === id) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    // Browser tab title, top bar label, and address follow the open page
+    const LABELS = {
+      overview: "Home", about: "About", experience: "Work Experience", websites: "Websites",
+      "hands-on": "Hands-on Builds", certifications: "Certifications", contact: "Contact",
+    };
+    const label = LABELS[id];
+    document.title = `${label} · Juan dela Cruz`;
+    $("#tb-page").textContent = label;
+    $("#tb-url").textContent = `${location.host}/${id === "overview" ? "" : "#" + id}`;
+
+    $$(`#view-${id} .rv`).forEach(el => revealIO.observe(el));
+    $$(`#view-${id} [data-count]`).forEach(el => countIO.observe(el));
+    window.scrollTo({ top: 0, behavior: "auto" });
   }
-
-  // Scrolling marquee (two copies so the loop is seamless)
-  const roll = $("#roll");
-  if (roll) {
-    const names = ["Wave Accounting", "Excel", "Microsoft Office", "Google Workspace", "Canva", "Facebook Marketplace", "GitHub", "Supabase", "Cloudflare"];
-    const frag = document.createDocumentFragment();
-    [...names, ...names].forEach(n => frag.append(toolChip(n)));
-    roll.append(frag);
-  }
-
-  // Fill chip groups marked with data-tools="A,B,C"
-  $$("[data-tools]").forEach(el => {
-    el.dataset.tools.split(",").map(s => s.trim()).forEach(n => el.append(toolChip(n)));
-  });
+  addEventListener("hashchange", showView);
 
   /* ---------- Websites I've built ----------
      EDIT HERE. One object per website.
-       title   : card title, numbered like "05. My Site"
-       status  : badge text. Words containing "Development" use the amber style
+       title   : card title, numbered
+       status  : badge text. Text with "Development" uses the amber style
        url     : live link (must start with https://). "" shows "Live link coming soon"
        github  : GitHub link. "" hides the GitHub button
-       preview : homepage URL (https://) loaded as a live preview. "" shows "Preview coming soon"
+       preview : homepage URL shown as a live preview. "" shows "Preview coming soon"
        logo    : logo path (e.g. "sites/logos/x.png") or https URL. "" shows initials
        stack   : tech line under the title
        summary : one or two sentences
@@ -88,33 +93,33 @@
   */
   const SITES = [
     {
-      title: "01. Learning Hub (3D Virtual Labs & Analytics) & Integrated Marketplace",
-      status: "Live & Operational",
-      url: "https://learn.studyhub-ph.workers.dev/",
-      github: "",
-      preview: "https://learn.studyhub-ph.workers.dev/",
-      logo: "https://learn.studyhub-ph.workers.dev/logo-mark.svg",
-      stack: "HTML • CSS • JS (3D Labs) • Supabase • Resend • GitHub • Cloudflare",
-      summary: "A working dual-purpose platform combining an educational portal with a live online marketplace and built-in customer chat.",
-      points: [
-        "Built interactive **3D TLE virtual laboratories** (Hand Spa, Dressmaking), digital quizzes, and games.",
-        "Engineered **Supabase student score tracking** that automatically saves assessment data and class records.",
-        "Connected a **real-time customer chat system**, Resend email alerts, and Cloudflare global hosting.",
-      ],
-    },
-    {
-      title: "02. LaunchMate AI — Business & AI Solutions",
+      title: "01. LaunchMate AI — Business & AI Solutions Platform",
       status: "Live",
       url: "https://launchmateai.pages.dev",
       github: "",
       preview: "https://launchmateai.pages.dev",
       logo: "sites/logos/launchmate.png",
-      stack: "HTML • CSS • JavaScript • Supabase • Resend • GitHub • Cloudflare",
-      summary: "A live business web platform built to showcase AI-driven tools and digital services.",
+      stack: "HTML · CSS · JavaScript · GitHub · Supabase · Cloudflare · Resend",
+      summary: "A live business web platform designed to showcase AI-driven tools and digital services.",
       points: [
-        "Coded responsive front-end layouts and interactive user flows for desktop and mobile.",
-        "Connected **Supabase backend storage** and **Resend email notifications** for client inquiries.",
-        "Managed CI/CD deployments through **GitHub and Cloudflare Pages**.",
+        "Coded a responsive front-end interface for desktop and mobile.",
+        "Connected **Supabase** for backend data handling and **Resend** for automated client email inquiries.",
+        "Deployed globally on **Cloudflare Pages**.",
+      ],
+    },
+    {
+      title: "02. Learning Hub — Educational Web Platform",
+      status: "Live",
+      url: "https://learn.studyhub-ph.workers.dev/",
+      github: "",
+      preview: "https://learn.studyhub-ph.workers.dev/",
+      logo: "https://learn.studyhub-ph.workers.dev/logo-mark.svg",
+      stack: "HTML · CSS · JavaScript · GitHub · Supabase · Cloudflare · Resend",
+      summary: "An interactive educational platform built to organize learning modules and student resources.",
+      points: [
+        "Engineered an accessible layout for students and educators.",
+        "Configured **Supabase storage** for structured records and **Resend** for user notifications.",
+        "Automated deployments via **GitHub and Cloudflare**.",
       ],
     },
     {
@@ -124,30 +129,31 @@
       github: "",
       preview: "https://marketplace-listing.pages.dev/",
       logo: "sites/logos/marketplace-listing.png",
-      stack: "HTML • CSS • JavaScript • Supabase • Resend • GitHub • Cloudflare",
+      stack: "HTML · CSS · JavaScript · GitHub · Supabase · Cloudflare · Resend",
       summary: "A cross-border e-commerce marketplace engineered to connect international buyers and sellers.",
       points: [
-        "Architecting **Postgres database schemas and user authentication** in Supabase.",
-        "Integrating **Resend transactional email** workflows for order and account alerts.",
-        "Configured domain routing, SSL security, and edge hosting on **Cloudflare**.",
+        "Architecting scalable **Postgres schemas and authentication** in Supabase.",
+        "Integrating **Resend transactional email**, custom domain routing, and SSL security on Cloudflare.",
       ],
     },
     {
-      title: "04. Personal Portfolio — Full-Stack Developer & VA",
+      title: "04. Personal Portfolio — Full-Stack Developer & VA Showcase",
       status: "Live",
       url: "https://myportfolio-3yc.pages.dev/",
       github: "https://github.com/abhyay-glitch/newportfolio",
       preview: "https://myportfolio-3yc.pages.dev/",
-      logo: "logo.svg",
-      stack: "HTML • CSS • JS • Cloudflare Functions • Supabase • Turnstile • GSC",
-      summary: "A fast, edge-hosted portfolio showcasing web applications, operations case studies, and security architecture.",
+      logo: "brand-mark.png",
+      stack: "HTML · CSS · JavaScript · Cloudflare Pages/Functions · Supabase · Turnstile · Google Search Console",
+      summary: "A fast, edge-hosted portfolio showcasing web applications, operations case studies, and system architecture.",
       points: [
-        "Built a static front end with serverless **Pages Functions**, **Supabase RLS**, and **Turnstile** bot checks.",
-        "Contact form messages are stored in Supabase, and the XML sitemap is verified in Google Search Console.",
+        "Built the front end with serverless **Pages Functions**, **Row Level Security** in Supabase, and **Turnstile** anti-spam verification.",
+        "Contact messages are stored in Supabase, and the XML sitemap is indexed through Google Search Console.",
       ],
     },
   ];
 
+  const framed = window.top !== window.self; // avoid nested previews
+  const PREVIEW_W = 1280;
 
   const el = (tag, cls = "", text = "") => {
     const n = document.createElement(tag);
@@ -160,10 +166,6 @@
   const initialsOf = (title) => (title.match(/[A-Za-z]+/g) || ["?"]).slice(0, 2).map(w => w[0]).join("").toUpperCase();
   const parseBold = (text) => text.split(/(\*\*[^*]+\*\*)/).filter(Boolean)
     .map(p => (p.startsWith("**") ? el("strong", "", p.slice(2, -2)) : document.createTextNode(p)));
-
-  // true when this page is shown inside another page (avoid nested previews)
-  const framed = window.top !== window.self;
-  const PREVIEW_W = 1280;
 
   // Load each preview only when it is near the screen
   const lazyIO = new IntersectionObserver(entries => entries.forEach(e => {
@@ -203,7 +205,7 @@
     titles.append(el("h3", "", s.title), el("span", "site-status" + (isDev ? " dev" : ""), s.status));
     head.append(logoBox, titles);
 
-    // Preview of the homepage
+    // Live homepage preview
     const pv = el("div", "site-preview");
     const bar = el("div", "site-bar");
     bar.append(el("i"), el("i"), el("i"), el("span", "", url ? hostOf(url) : "coming soon"));
@@ -245,14 +247,14 @@
 
     const links = el("div", "site-links");
     if (url) {
-      const a = el("a", "", isDev ? "Preview Build →" : "Live Site →");
+      const a = el("a", "", isDev ? "Preview build →" : "Live site →");
       a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
       links.append(a);
     } else {
       links.append(el("span", "site-soon", "Live link coming soon"));
     }
     if (github) {
-      const g = el("a", "", "GitHub Code →");
+      const g = el("a", "", "GitHub code →");
       g.href = github; g.target = "_blank"; g.rel = "noopener noreferrer";
       links.append(g);
     }
@@ -266,7 +268,6 @@
   const sitesGrid = $("#sites-grid");
   if (sitesGrid) {
     SITES.forEach(s => sitesGrid.append(siteCard(s)));
-    // Tilt toward the cursor, unless the visitor prefers reduced motion
     if (!reduceMotion) {
       $$(".site-slot").forEach(slot => {
         slot.addEventListener("pointermove", e => {
@@ -284,89 +285,52 @@
     }
   }
 
-  /* ---------- Typing effect in the hero ---------- */
-  const tw = $("#tw");
-  if (tw && !reduceMotion) {
-    const words = ["Work that gets finished.", "Numbers you can trust.", "Customers who get answers."];
-    let w = 0, n = words[0].length, dir = -1;
-    const tick = () => {
-      const s = words[w];
-      n += dir;
-      tw.textContent = s.slice(0, n);
-      let delay = dir < 0 ? 38 : 72;
-      if (dir > 0 && n === s.length) { dir = -1; delay = 2200; }
-      else if (dir < 0 && n === 0) { w = (w + 1) % words.length; dir = 1; delay = 350; }
-      setTimeout(tick, delay);
-    };
-    setTimeout(tick, 2200);
+  /* ---------- Avatar photo: shows only when profile.jpg exists ---------- */
+  const avatarImg = $(".avatar img");
+  if (avatarImg) {
+    const show = () => { if (avatarImg.naturalWidth > 0) avatarImg.hidden = false; };
+    avatarImg.addEventListener("load", show);
+    if (avatarImg.complete) show();
   }
 
-  /* ---------- Count-up stats ---------- */
-  const counters = $$("[data-count]");
-  counters.forEach(el => { if (!reduceMotion) el.textContent = "0"; });
-  const countIO = new IntersectionObserver(entries => entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    countIO.unobserve(e.target);
-    const el = e.target;
-    const end = Number(el.dataset.count);
-    if (reduceMotion) { el.textContent = end; return; }
-    const start = performance.now(), dur = 900;
-    const step = now => {
-      const p = Math.min((now - start) / dur, 1);
-      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }), { threshold: 0.6 });
-  counters.forEach(el => countIO.observe(el));
+  /* ---------- Certificates: missing images show a placeholder; click opens a viewer ---------- */
+  $$(".cert-img img").forEach(img => {
+    const mark = () => img.setAttribute("data-missing", "");
+    img.addEventListener("error", mark);
+    if (img.complete && img.naturalWidth === 0) mark();
+  });
 
-  /* ---------- Reveal on scroll ---------- */
-  const revealIO = new IntersectionObserver(entries => entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); }
-  }), { threshold: 0.08 });
-  $$(".rv").forEach(el => revealIO.observe(el));
-
-  /* ---------- Cursor spotlight on cards ---------- */
-  $$(".spot").forEach(el => el.addEventListener("pointermove", e => {
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    el.style.setProperty("--my", `${e.clientY - r.top}px`);
+  const lb = $("#lb");
+  const lbImg = $("#lb-img");
+  const lbCap = $("#lb-cap");
+  $$(".cert-img").forEach(btn => btn.addEventListener("click", () => {
+    const img = $("img", btn);
+    if (img.hasAttribute("data-missing")) return; // nothing to show yet
+    lbImg.src = btn.dataset.src;
+    lbImg.alt = btn.dataset.cap;
+    lbCap.textContent = btn.dataset.cap;
+    if (typeof lb.showModal === "function") lb.showModal();
+    else lb.setAttribute("open", "");
   }));
+  $$("[data-close]", lb).forEach(b => b.addEventListener("click", () => lb.close()));
+  lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
 
-  /* ---------- Active nav link + progress bar ---------- */
-  const links = $$("#nav a");
-  const linkFor = new Map(links.map(a => [a.hash.slice(1), a]));
-  const navIO = new IntersectionObserver(entries => entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    links.forEach(a => a.classList.toggle("on", a === linkFor.get(e.target.id)));
-  }), { rootMargin: "-35% 0px -60% 0px" });
-  linkFor.forEach((_, id) => { const s = document.getElementById(id); if (s) navIO.observe(s); });
-
-  const bar = $("#bar");
-  const updateBar = () => {
-    const h = document.documentElement;
-    const max = (h.scrollHeight - h.clientHeight) || 1;
-    bar.style.transform = `scaleX(${h.scrollTop / max})`;
-  };
-  addEventListener("scroll", updateBar, { passive: true });
-
-  /* ---------- Turnstile (explicit render, so it works inside the dialog) ---------- */
+  /* ---------- Turnstile (explicit render) ---------- */
   const TS_SITEKEY = "0x4AAAAAAGyVyazsd-D3s3Fy";
-  const widgets = { contact: null };
-
+  let contactWidget = null;
   function whenTurnstile(cb, tries = 0) {
     if (window.turnstile) return cb();
-    if (tries > 60) return; // give up after ~15s; the form still shows, server will reject if needed
+    if (tries > 60) return;
     setTimeout(() => whenTurnstile(cb, tries + 1), 250);
   }
-
   whenTurnstile(() => {
-    if (!widgets.contact && $("#ts-contact")) {
-      widgets.contact = turnstile.render("#ts-contact", { sitekey: TS_SITEKEY, theme: "auto" });
+    if (!contactWidget && $("#ts-contact")) {
+      contactWidget = turnstile.render("#ts-contact", { sitekey: TS_SITEKEY, theme: "auto" });
     }
   });
 
-  /* ---------- Shared POST helper ---------- */
+  /* ---------- Contact form ---------- */
+  const cf = $("#cf");
   async function postForm(url, form, widgetId, msgEl, btn) {
     btn.disabled = true;
     msgEl.textContent = "Sending...";
@@ -383,16 +347,15 @@
       btn.disabled = false;
     }
   }
-
-  /* ---------- Contact form ---------- */
-  const cf = $("#cf");
   cf.addEventListener("submit", async e => {
     e.preventDefault();
     const msg = $("#cfmsg");
-    const d = await postForm("/api/contact", cf, widgets.contact, msg, cf.querySelector("button"));
+    const d = await postForm("/api/contact", cf, contactWidget, msg, cf.querySelector("button"));
     msg.textContent = d.ok ? "Message sent. I will reply soon." : (d.error || "Something went wrong.");
     if (d.ok) cf.reset();
-    if (window.turnstile && widgets.contact != null) turnstile.reset(widgets.contact);
+    if (window.turnstile && contactWidget != null) turnstile.reset(contactWidget);
   });
 
+  /* ---------- Start ---------- */
+  showView();
 })();

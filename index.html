@@ -4,200 +4,254 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="Ae0HyJp0F-9nq9YaLTAViatwLgFcGptBIJE5eoWWc94">
-<title>Virtual Assistant and Bookkeeping Support | Portfolio</title>
-<meta name="description" content="Portfolio of a virtual assistant and bookkeeping support professional in the Philippines: organized records, reports, and customer support for property owners and small businesses.">
+<title>Juan dela Cruz | Full-Stack Web Developer & Technical Virtual Assistant</title>
+<meta name="description" content="Full-Stack Web Developer and Technical Virtual Assistant building responsive web platforms, automated workflows, and reliable business systems.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://myportfolio-3yc.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://myportfolio-3yc.pages.dev/">
-<meta property="og:title" content="Virtual Assistant and Bookkeeping Support | Portfolio">
-<meta property="og:description" content="Clear records. Reliable reports. Work that gets finished.">
+<meta property="og:title" content="Juan dela Cruz | Full-Stack Web Developer & Technical Virtual Assistant">
+<meta property="og:description" content="Fast web applications. Organized operations. Work that gets shipped.">
 <meta property="og:image" content="https://myportfolio-3yc.pages.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div id="bar" aria-hidden="true"></div>
 
+<div class="shell">
+
 <aside class="side">
-  <a class="brand" href="#home" aria-label="Back to top">
-    <svg class="mk" aria-hidden="true" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2bb3a8"/><stop offset="1" stop-color="#2456d6"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lg)"/><path d="M12 15h17M12 23h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M22 33.5l5.5 5.5L38 26" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-    <span>Portfolio</span>
-  </a>
-  <div class="av" aria-hidden="true">VA</div>
-  <h2>Virtual Assistant</h2>
-  <small>Bookkeeping Support</small>
-  <button class="ib" id="theme" type="button" aria-label="Toggle dark mode">
-    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg>
-  </button>
-  <nav id="nav" aria-label="Sections">
-    <a href="#home">Home</a>
-    <a href="#projects">Projects</a>
-    <a href="#sites">Websites</a>
-    <a href="#stack">How it's built</a>
-    <a href="#contact">Contact</a>
+  <a class="side-logo" href="#overview" aria-label="Portfolio Website home"><img src="logo.png" alt="Portfolio Website logo" width="220"></a>
+  <div class="profile">
+    <div class="avatar" aria-hidden="true">
+      <span>JD</span>
+      <img src="profile.jpg" alt="" hidden>
+    </div>
+    <h1 class="name">Juan dela Cruz</h1>
+    <p class="role">Full-Stack Web Developer &amp; Technical Virtual Assistant</p>
+    <p class="avail"><i></i>Available for remote work</p>
+  </div>
+
+  <nav class="nav" id="nav" aria-label="Sections">
+    <a href="#overview" data-view="overview"><span>01</span>Home</a>
+    <a href="#about" data-view="about"><span>02</span>About</a>
+    <a href="#experience" data-view="experience"><span>03</span>Experience</a>
+    <a href="#websites" data-view="websites"><span>04</span>Websites</a>
+    <a href="#hands-on" data-view="hands-on"><span>05</span>Hands-on Builds</a>
+    <a href="#certifications" data-view="certifications"><span>06</span>Certifications</a>
+    <a href="#contact" data-view="contact"><span>07</span>Contact</a>
   </nav>
-  <div class="avail"><i></i>Available for remote work</div>
+
+  <div class="side-foot">
+    <span>Philippines</span>
+    <button class="ib" id="theme" type="button" aria-label="Toggle light and dark mode">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg>
+    </button>
+  </div>
 </aside>
 
-<main id="main">
+<main id="main" class="content">
 
-<section id="home" class="hero">
-  <div class="badge"><i></i>Open to remote work</div>
-  <h1>Clear records. Reliable reports.<br><span class="gr" id="tw">Work that gets finished.</span></h1>
-  <p class="lead">Virtual assistant and bookkeeping support for property owners and small business operators. Organized records, accurate numbers, and customers who get answers.</p>
+<header class="topbar" aria-label="Page header">
+  <div class="tb-left">
+    <img class="tb-logo" src="brand-mark.png" alt="Portfolio Website logo" width="28" height="28">
+    <span class="tb-brand">Juan dela Cruz</span>
+    <span class="tb-sep" aria-hidden="true">/</span>
+    <span class="tb-page" id="tb-page">Home</span>
+  </div>
+  <div class="tb-url" aria-live="polite"><span class="tb-lock" aria-hidden="true">🔒</span><span id="tb-url">myportfolio-3yc.pages.dev/</span></div>
+</header>
+
+<!-- 01 OVERVIEW -->
+<section class="view" id="view-overview" data-view="overview" aria-labelledby="h-overview">
+  <div class="eyebrow">Full-Stack Web Developer &amp; Technical Virtual Assistant</div>
+  <h2 class="hero-title" id="h-overview">Fast web applications. Organized operations. <span class="grad">Work that gets shipped.</span></h2>
+  <p class="lead">Full-Stack Web Developer and Technical Virtual Assistant building responsive web platforms, automated workflows, and reliable business systems, from database architecture to live global deployment.</p>
   <div class="row">
-    <a class="btn" href="#projects">See projects</a>
-    <a class="btn o" href="#contact">Get in touch</a>
+    <a class="btn" href="#websites">View my websites</a>
+    <a class="btn ghost" href="#contact">Get in touch</a>
   </div>
 
   <div class="hero-grid">
-    <div class="term" role="img" aria-label="Terminal showing a short profile summary">
+    <div class="term" role="img" aria-label="Terminal summary of my focus">
       <div class="term-bar"><i></i><i></i><i></i><span>~/portfolio</span></div>
-<pre><span class="ln"><span class="tk-p">$</span> whoami</span><span class="ln tk-o">Virtual assistant, bookkeeping support</span><span class="ln"><span class="tk-p">$</span> cat focus.txt</span><span class="ln tk-o">Clear records. Accurate numbers. Customers who get answers.</span><span class="ln"><span class="tk-p">$</span> ls ./projects</span><span class="ln tk-o">rental-records  marketplace-site  wifi-vending  listings-sales</span></pre>
+<pre><span class="ln"><span class="tk-p">$</span> whoami</span><span class="ln tk-o">Full-Stack Web Developer &amp; Technical Virtual Assistant</span><span class="ln"><span class="tk-p">$</span> cat focus.txt</span><span class="ln tk-o">Clean code. Reliable databases. Organized business operations.</span><span class="ln"><span class="tk-p">$</span> ls ./websites</span><span class="ln tk-o">launchmate-ai  learning-hub  plaza-buyer  portfolio-site</span></pre>
     </div>
     <div class="stats">
-      <div class="stat"><b data-count="4">4</b><span>Projects documented</span></div>
-      <div class="stat"><b data-count="3">3</b><span>Rental properties kept in one system</span></div>
-      <div class="stat"><b>Remote</b><span>Available for work</span></div>
+      <div class="stat"><b data-count="4">4</b><span>+ Live websites built and deployed</span></div>
+      <div class="stat"><b data-count="3">3</b><span>Rental properties managed in one system</span></div>
+      <div class="stat"><b>Remote</b><span>Available for global clients</span></div>
     </div>
   </div>
 
-  <div class="strip"><b><span>Daily drivers</span>Tools I work with</b><div class="roll"><div id="roll"></div></div></div>
-
-  <div class="panel">
-    <a class="card spot rv" href="#projects"><h3><i>▣</i>PROJECTS</h3><p>Records, reports, and sites built to solve real problems.</p>
-      <div class="mini"><div>Rental records and reports<small>Real estate admin</small></div><div>Marketplace website<small>Web and database</small></div><div>Prepaid Wi-Fi vending<small>Small business</small></div><div>Listings and sales records<small>Marketplace</small></div></div></a>
-    <div class="card spot rv"><h3><i>☺</i>ABOUT</h3><p>BTLED-ICT student with hands-on experience in virtual assistance, bookkeeping support, and small-business operations.</p></div>
-    <div class="card spot rv"><h3><i>⚙</i>SERVICES</h3><div class="mini"><div>Bookkeeping support</div><div>Administrative support</div><div>Customer service</div><div>Listings and social media</div></div></div>
+  <div class="services">
+    <article class="svc rv">
+      <span class="svc-no">A</span>
+      <h3>Full-Stack Web Development</h3>
+      <p>Responsive front-end coding, Supabase database integration, and Cloudflare deployment.</p>
+    </article>
+    <article class="svc rv">
+      <span class="svc-no">B</span>
+      <h3>Technical SEO &amp; Site Setup</h3>
+      <p>Google Search Console verification, XML sitemap indexing, custom domain routing, and Turnstile bot protection.</p>
+    </article>
+    <article class="svc rv">
+      <span class="svc-no">C</span>
+      <h3>Bookkeeping &amp; Admin Support</h3>
+      <p>Wave Accounting records, financial reporting, listing management, and customer service.</p>
+    </article>
   </div>
 </section>
 
-<section id="projects">
-  <div class="eyebrow">Selected work</div>
-  <h2 class="t">Projects</h2>
-  <p class="lead">Each one starts with a problem and ends with something that works. Open a card to see the details.</p>
+<!-- 02 ABOUT -->
+<section class="view" id="view-about" data-view="about" aria-labelledby="h-about" hidden>
+  <div class="eyebrow">About</div>
+  <h2 class="t" id="h-about">Where software meets everyday operations</h2>
+  <div class="about">
+    <div class="about-text">
+      <p>I am a BTLED-ICT student who works where software meets everyday business. I build responsive websites with HTML, CSS, and JavaScript, store their data in Supabase, and ship them on Cloudflare. Then I keep the operation running behind them: records, bookkeeping, listings, and customer replies.</p>
+      <p>Most of my experience comes from running real operations: a multi-property rental portfolio, a prepaid Wi-Fi vending service, and marketplace listings. That is why I design systems people can use every day, not only systems that look good on launch day.</p>
+      <p>Lean Six Sigma training shapes how I work. Define the problem, measure it, fix the cause, and keep the gain.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar rv"><span>Build</span><p>Clean front ends, clear data models, and deployments that work on any device.</p></div>
+      <div class="pillar rv"><span>Operate</span><p>Records, reports, and customer replies kept current, with nothing left to memory.</p></div>
+      <div class="pillar rv"><span>Improve</span><p>Measure the problem, fix the cause, and keep the result in place.</p></div>
+    </div>
+  </div>
+</section>
 
-  <div class="projects">
-    <details class="proj rv" open>
-      <summary><span class="no">01</span><h3>Rental records and reports</h3><span class="meta">Real Estate and Investment Operations Assistant · client work</span></summary>
-      <div class="chips"><span>Wave Accounting</span><span>Canva</span></div>
-      <h4>The problem</h4>
-      <p>Rental income, expenses, receipts, and tenant questions were spread across several places. Duplicate entries and missing records made it hard to see how each property was performing.</p>
-      <h4>What I did</h4>
+<!-- 03 EXPERIENCE -->
+<section class="view" id="view-experience" data-view="experience" aria-labelledby="h-exp" hidden>
+  <div class="eyebrow">Experience</div>
+  <h2 class="t" id="h-exp">Work experience</h2>
+  <ol class="timeline">
+    <li class="tl rv">
+      <div class="tl-head">
+        <h3>Virtual Assistant, Real Estate and Investment Support</h3>
+        <span class="tl-date">Nov 2024 – Oct 2025</span>
+      </div>
+      <p class="tl-meta">Self-employed · Remote</p>
       <ul>
-        <li>Recorded rental income and expenses in Wave Accounting and organized the receipts behind each entry.</li>
-        <li>Checked entries for duplicates before reports were prepared.</li>
-        <li>Prepared cash-flow, balance-sheet, profit-and-loss, rent-collection, and expense-summary reports.</li>
-        <li>Responded to prospective tenant inquiries and helped coordinate screening and onboarding.</li>
-        <li>Created Canva materials and rental listings for Facebook Marketplace and other platforms.</li>
+        <li>Supported the oversight of a multi-property residential condominium portfolio in the Washington, D.C. area.</li>
+        <li>Designed property marketing assets in Canva and managed online rental listings.</li>
+        <li>Coordinated tenant communication and lease administration.</li>
+        <li>Kept accurate income and expense records in accounting software, with digital documentation for every transaction.</li>
+        <li>Prepared periodic financial reports, including cash flow, profit and loss, and rent collection summaries.</li>
+        <li>Tracked market performance and sector trends in Excel and financial data platforms to support investment research.</li>
       </ul>
-      <div class="res"><strong>Result:</strong> Records and reports for all three properties were kept in one organized system.</div>
-    </details>
-
-    <details class="proj rv">
-      <summary><span class="no">02</span><h3>Marketplace website</h3><span class="meta">Website and database project, personal and academic</span></summary>
-      <div class="chips"><span>GitHub</span><span>Supabase</span><span>Cloudflare</span></div>
-      <h4>The problem</h4>
-      <p>A small marketplace needs listings that are stored reliably and a site that visitors can open quickly from anywhere.</p>
-      <h4>What I did</h4>
+    </li>
+    <li class="tl rv">
+      <div class="tl-head">
+        <h3>Owner, Prepaid Wi-Fi Vending Service</h3>
+        <span class="tl-date">2025 – Present</span>
+      </div>
+      <p class="tl-meta">Self-employed</p>
       <ul>
-        <li>Built the front end with HTML and CSS.</li>
-        <li>Connected the site to a Supabase database to store and retrieve listings.</li>
-        <li>Managed the code in GitHub and handled deployment through Cloudflare.</li>
-      </ul>
-      <div class="res"><strong>Result:</strong> A working marketplace site with a live database connection, deployed on the web.</div>
-    </details>
-
-    <details class="proj rv">
-      <summary><span class="no">03</span><h3>Prepaid Wi-Fi vending service</h3><span class="meta">Small business owner, self-employed, 2025 to present</span></summary>
-      <h4>The problem</h4>
-      <p>A prepaid Wi-Fi service needs working equipment, clear pricing, accurate cash handling, and quick answers when customers have trouble connecting.</p>
-      <h4>What I did</h4>
-      <ul>
-        <li>Set up and manage the prepaid Wi-Fi vending system.</li>
-        <li>Monitor the service and handle basic troubleshooting and routine maintenance.</li>
+        <li>Set up and manage a prepaid Wi-Fi vending service, from setup through sales tracking.</li>
+        <li>Monitor the system and handle basic troubleshooting and routine maintenance.</li>
         <li>Manage pricing, sales records, and cash handling.</li>
-        <li>Respond to customer concerns directly.</li>
+        <li>Respond directly to customer concerns.</li>
       </ul>
-      <div class="res"><strong>Result:</strong> The service is running and managed end to end, from setup to sales tracking.</div>
-    </details>
-
-    <details class="proj rv">
-      <summary><span class="no">04</span><h3>Listings and sales records</h3><span class="meta">Freelance virtual assistant, remote, November 2024 to January 2025</span></summary>
-      <div class="chips"><span>Facebook Marketplace</span><span>Wave Accounting</span></div>
-      <h4>The problem</h4>
-      <p>Products, buyer messages, and stock changes needed to stay current, and sales records needed to match the receipts.</p>
-      <h4>What I did</h4>
+    </li>
+    <li class="tl rv">
+      <div class="tl-head">
+        <h3>Freelance Virtual Assistant</h3>
+        <span class="tl-date">Nov 2024 – Jan 2025</span>
+      </div>
+      <p class="tl-meta">Self-employed · Remote</p>
       <ul>
-        <li>Managed a small business Facebook Marketplace page by posting products and updating stock.</li>
-        <li>Answered buyers and gave timely assistance.</li>
+        <li>Managed a small business Facebook Marketplace page by posting products, updating stock, and answering buyers.</li>
         <li>Recorded receipts and sales data for three rental properties in Wave Accounting.</li>
       </ul>
-      <div class="res"><strong>Result:</strong> Listings, buyer replies, and sales records were kept current during the engagement.</div>
-    </details>
-  </div>
+    </li>
+  </ol>
 </section>
 
-<section id="sites">
+<!-- 04 WEBSITES -->
+<section class="view" id="view-websites" data-view="websites" aria-labelledby="h-web" hidden>
   <div class="eyebrow">Live work</div>
-  <h2 class="t">Websites I've built</h2>
-  <p class="lead">Sites I built or helped build. Each card links to the live site and, where it is public, the code on GitHub.</p>
+  <h2 class="t" id="h-web">Websites I've built</h2>
+  <p class="lead">Each card shows the live homepage. Use the link to open the website.</p>
   <div class="sites" id="sites-grid"></div>
 </section>
 
-<section id="stack">
-  <div class="eyebrow">Under the hood</div>
-  <h2 class="t">How this site is built</h2>
-  <p class="lead">A fast static front end on the edge, with serverless functions talking to a managed database and private storage. Every sensitive action goes through a verification step.</p>
-
-  <div class="flow" role="img" aria-label="Visitor to Cloudflare Pages to Pages Functions to Supabase">
-    <div class="node rv"><b>Visitor</b><span>Any browser, any device</span></div>
-    <div class="link"></div>
-    <div class="node rv"><b>Cloudflare Pages</b><span>Static site: HTML, CSS, JS</span></div>
-    <div class="link"></div>
-    <div class="node rv"><b>Pages Functions</b><span>Serverless API routes</span></div>
-    <div class="link"></div>
-    <div class="node rv"><b>Supabase</b><span>Postgres and private storage</span></div>
+<!-- 05 HANDS-ON -->
+<section class="view" id="view-hands-on" data-view="hands-on" aria-labelledby="h-hands" hidden>
+  <div class="eyebrow">Hands-on builds</div>
+  <h2 class="t" id="h-hands">F120 quadcopter drone</h2>
+  <p class="lead">A kit I assembled, debugged, and flew for the first time. I keep building and rebuilding it to learn how each part works together.</p>
+  <div class="drone rv">
+    <figure class="drone-photo">
+      <img src="drone/f120-drone.png" alt="F120 quadcopter drone">
+      <figcaption>F120 quadcopter</figcaption>
+    </figure>
+    <div class="drone-head">
+      <span class="pill">Hands-on project</span>
+      <span class="pill">Troubleshooting</span>
+      <span class="pill">First flight</span>
+    </div>
+    <ol class="steps">
+      <li><b>Assembled the kit</b><span>Put together the quadcopter from the parts kit, following the build instructions.</span></li>
+      <li><b>Found and fixed a build error</b><span>Traced the problem back through the build steps until the drone was assembled correctly.</span></li>
+      <li><b>First flight</b><span>Learned the controls and safe flying basics, then flew the drone for the first time.</span></li>
+      <li><b>Practice cycle</b><span>Disassembled and reassembled the drone to understand how each part fits and what to check when something goes wrong.</span></li>
+    </ol>
   </div>
-  <div class="side-nodes">
-    <div class="node rv"><b>Turnstile</b><span>Bot check on every form before anything is saved or sent</span></div>
-  </div>
+</section>
 
-  <div class="stack-grid">
-    <article class="sc spot rv">
-      <h3>Hosting and edge</h3>
-      <p>Fast, globally served pages with API routes that run close to the visitor.</p>
-      <div class="chips tools" data-tools="Cloudflare,Cloudflare Turnstile"></div>
+<!-- 06 CERTIFICATIONS -->
+<section class="view" id="view-certifications" data-view="certifications" aria-labelledby="h-cert" hidden>
+  <div class="eyebrow">Credentials</div>
+  <h2 class="t" id="h-cert">Certifications</h2>
+  <p class="lead">Select any certificate to view it full size.</p>
+  <div class="certs">
+    <article class="cert rv">
+      <button class="cert-img" type="button" data-src="certs/lss-green-belt.jpg" data-cap="Lean Six Sigma Green Belt">
+        <img src="certs/lss-green-belt.jpg" alt="Lean Six Sigma Green Belt certificate">
+        <span class="cert-empty">Add certificate image<br><small>certs/lss-green-belt.jpg</small></span>
+      </button>
+      <h3>Lean Six Sigma Green Belt</h3>
+      <p>2026</p>
     </article>
-    <article class="sc spot rv">
-      <h3>Data and security</h3>
-      <ul>
-        <li>Row Level Security on every table</li>
-        <li>Turnstile checks on every form</li>
-        <li>Server keys never reach the browser</li>
-        <li>Strict security headers and CSP</li>
-      </ul>
-      <div class="chips tools" data-tools="Supabase"></div>
+    <article class="cert rv">
+      <button class="cert-img" type="button" data-src="certs/lss-yellow-belt.jpg" data-cap="Lean Six Sigma Yellow Belt">
+        <img src="certs/lss-yellow-belt.jpg" alt="Lean Six Sigma Yellow Belt certificate">
+        <span class="cert-empty">Add certificate image<br><small>certs/lss-yellow-belt.jpg</small></span>
+      </button>
+      <h3>Lean Six Sigma Yellow Belt</h3>
+      <p>2026</p>
     </article>
-    <article class="sc spot rv">
-      <h3>Build and business tools</h3>
-      <p>The tools I use daily to build, track, and report.</p>
-      <div class="chips tools" data-tools="GitHub,HTML5,CSS3,JavaScript,Wave Accounting,Excel,Google Workspace,Canva,Facebook Marketplace,Microsoft Office"></div>
+    <article class="cert rv">
+      <button class="cert-img" type="button" data-src="certs/lss-white-belt.jpg" data-cap="Lean Six Sigma White Belt">
+        <img src="certs/lss-white-belt.jpg" alt="Lean Six Sigma White Belt certificate">
+        <span class="cert-empty">Add certificate image<br><small>certs/lss-white-belt.jpg</small></span>
+      </button>
+      <h3>Lean Six Sigma White Belt</h3>
+      <p>2026</p>
+    </article>
+    <article class="cert rv">
+      <button class="cert-img" type="button" data-src="certs/social-media-manager.jpg" data-cap="Social Media Manager Training">
+        <img src="certs/social-media-manager.jpg" alt="Social Media Manager Training certificate">
+        <span class="cert-empty">Add certificate image<br><small>certs/social-media-manager.jpg</small></span>
+      </button>
+      <h3>Social Media Manager Training</h3>
+      <p>November 2026</p>
     </article>
   </div>
 </section>
 
-<section id="contact">
+<!-- 07 CONTACT -->
+<section class="view" id="view-contact" data-view="contact" aria-labelledby="h-contact" hidden>
   <div class="eyebrow">Let's work together</div>
-  <h2 class="t">Contact</h2>
+  <h2 class="t" id="h-contact">Contact</h2>
   <div class="ct">
     <form id="cf" class="card-form rv" novalidate>
       <input name="name" placeholder="Name" aria-label="Name" required maxlength="100" autocomplete="name">
@@ -209,15 +263,22 @@
       <p id="cfmsg" role="status"></p>
     </form>
     <div class="pc rv">
-      <h3>Philippines</h3>
-      <p>Available for remote work.</p>
-      <div class="chips"><span>Remote</span><span>Philippines</span></div>
+      <h3>Based in the Philippines</h3>
+      <p>Available for remote work with global clients.</p>
+      <ul class="chips"><li>Remote</li><li>Global clients</li><li>Web + operations</li></ul>
     </div>
   </div>
 </section>
 
-<footer>© 2026 Portfolio. All rights reserved.</footer>
+<footer>© 2026 Juan dela Cruz. All rights reserved.</footer>
 </main>
+</div>
+
+<dialog id="lb" class="lb" aria-label="Certificate viewer">
+  <button class="lb-x" type="button" data-close aria-label="Close">×</button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+</dialog>
 
 <script src="app.js" defer></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
